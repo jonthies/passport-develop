@@ -1,0 +1,92 @@
+{
+  // Passport Application - Multi-Project Debug Configuration
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Atomic Server (1.1.x RUN)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "cwd": "${workspaceFolder}/atomic",
+      "program": "${workspaceFolder}/atomic/cmd/atomic",
+      "env": {
+        "SERVER_ADDR": "0.0.0.0:9001",
+        "LOG_LEVEL": "debug",
+        "LOG_FORMAT": "text",
+        "DB_DRIVER": "mysql",
+        "DB_SOURCE": "root:S3cret@tcp(localhost:3308)/passport?charset=utf8mb4&parseTime=True",
+        "ASSET_VOLUME": "s3://rob-dev-testing/data",
+        "STRIPE_BRIDGE_URL": "https://stripe.passport.online/api/1.0.0/connect",
+        "AUTH_OTP_LENGTH": "6",
+        "ATOMIC_TEMPLATE_CACHE_ENABLED": "false",
+        "ATOMIC_USE_LOCAL_FEED_CACHE": "true",
+        "AUTH_REQ_LIFETIME": "1m",
+        "ATOMIC_DEBUG_TX_ERRORS": "true",
+        "DEBUG_DISTRO_LINK_TOKENS": "true",
+        "AWS_REGION": "us-east-2",
+        "OAUTH_COOKIE_SUFFIX": "",
+        "S3FS_REGION": "us-east-2",
+        "AWS_PROFILE": "passport",
+        "DB_CACHE": "redis://1.tcp.ngrok.io:28162?password=pUnfub-zyxvon-nucba7",
+        "QUEUE_PREFIX": "jon-modelrocket-io-",
+        "DEBUG_TRANSMUTE": "true",
+        "CHROME_HEADLESS": "http://localhost:9222",
+        "EVENT_QUEUE": "amqp://admin:admin@localhost:5672/event",
+        "DISTRO_QUEUE": "amqp://admin:admin@localhost:5672/distro",
+        "WORK_QUEUE": "amqp://admin:admin@localhost:5672/work",
+        "API_HOST_NAME": "api.jon.modelrocket.io",
+        "DISPATCH_WORKER_COUNT": "20",
+        "PURGE_BATCH_URL": "http://localhost:5001/purge",
+        "DB_QUEUE_NOWAIT": "false"
+      },
+      "args": ["run"]
+    },
+    {
+      "name": "Atomic Server (1.1.x Migrate)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "cwd": "${workspaceFolder}/atomic",
+      "program": "${workspaceFolder}/atomic/cmd/atomic",
+      "env": {
+        "SERVER_ADDR": "0.0.0.0:9001",
+        "LOG_LEVEL": "debug",
+        "LOG_FORMAT": "text",
+        "DB_DRIVER": "mysql",
+        "DB_SOURCE": "root:S3cret@tcp(localhost:3308)/passport?charset=utf8mb4&parseTime=True",
+        "ASSET_VOLUME": "s3://rob-dev-testing/data",
+        "STRIPE_BRIDGE_URL": "https://stripe.passport.online/api/1.0.0/connect",
+        "AUTH_OTP_LENGTH": "6",
+        "AWS_REGION": "us-east-2",
+        "OAUTH_COOKIE_SUFFIX": "",
+        "S3FS_REGION": "us-east-2",
+        "AWS_PROFILE": "passport",
+        "DB_CACHE": "redis://localhost:6379",
+        "QUEUE_PREFIX": "jon-modelrocket-io-",
+        "EVENT_QUEUE": "redis://localhost:6379/events?db=1",
+        "DISTRO_QUEUE": "redis://localhost:6379/distro?db=1",
+        "WORK_QUEUE": "redis://localhost:6379/work?db=1",
+        "API_HOST_NAME": "api.jon.modelrocket.io"
+      },
+      "args": ["db", "migrate", "--apply", "--verbose"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug: Full Stack (Atomic + Member + Application)",
+      "configurations": [
+        "Atomic Server (1.1.x RUN)"
+      ],
+      "preLaunchTask": "Start Frontend Apps",
+      "stopAll": true,
+      "presentation": {
+        "hidden": false,
+        "group": "Passport Debug",
+        "order": 1
+      }
+    }
+  ]
+}

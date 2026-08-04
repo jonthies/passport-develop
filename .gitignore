@@ -1,0 +1,37 @@
+# This directory is a development workspace, not a monorepo. Only the agent /
+# editor configuration at the root is tracked here; everything else is either a
+# separate git repository or local scratch state.
+
+# Ignore everything at the root by default...
+/*
+
+# ...then re-include only what belongs to this repo.
+!/.gitignore
+!/CLAUDE.md
+!/README.md
+!/.claude/
+!/.vscode/
+
+# Machine-specific Claude Code state.
+.claude/settings.local.json
+
+# Nested repositories (each has its own git history and release cycle).
+/atomic/
+/atomic-application/
+/atomic-member/
+/ankler-actions/
+/passport-actions/
+/passport-marfeel-wp/
+/passport-wp
+/template_agent/
+
+# Local scratch / generated state.
+/.tmp/
+/.assets/
+/scripts/
+*.patch
+RELEASE_NOTES-*.md
+
+# macOS
+.DS_Store
+**/.DS_Store

@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "atomic-admin",
+      "runtimeExecutable": "yarn",
+      "runtimeArgs": ["--cwd", "atomic-application", "start"],
+      "port": 3000
+    },
+    {
+      "name": "atomic-member",
+      "runtimeExecutable": "yarn",
+      "runtimeArgs": ["--cwd", "atomic-member", "start"],
+      "port": 3001
+    },
+    {
+      "name": "atomic-daemon",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd atomic && go run ./cmd/atomic daemon"],
+      "port": 9000
+    }
+  ]
+}

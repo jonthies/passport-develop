@@ -1,0 +1,105 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start atomic-member",
+      "type": "shell",
+      "command": "yarn",
+      "args": ["start"],
+      "options": {
+        "cwd": "${workspaceFolder}/atomic-member"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*Starting.*$",
+          "endsPattern": "^.*Compiled.*$|^.*compiled.*$|^.*webpack.*compiled.*$"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "passport-debug"
+      }
+    },
+    {
+      "label": "Start atomic-application",
+      "type": "shell",
+      "command": "yarn",
+      "args": ["start"],
+      "options": {
+        "cwd": "${workspaceFolder}/atomic-application"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*Starting.*$",
+          "endsPattern": "^.*Compiled.*$|^.*compiled.*$|^.*webpack.*compiled.*$"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "passport-debug"
+      }
+    },
+    {
+      "label": "Start Frontend Apps",
+      "dependsOn": [
+        "Start atomic-member",
+        "Start atomic-application"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker Compose Up (Backend)",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f", "./docker-compose.local.yml",
+        "-f", "./wordpress/docker-compose.local.yml",
+        "up",
+        "-d"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/atomic/deployments/backend"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Docker Compose Down (Backend)",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f", "./docker-compose.local.yml",
+        "-f", "./wordpress/docker-compose.local.yml",
+        "down"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/atomic/deployments/backend"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}
