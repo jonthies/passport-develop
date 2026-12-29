@@ -4,9 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this directory is
 
-`develop/` is a **development workspace, not a monorepo**. It contains three
-**independent git repositories** cloned side by side, each with its own history,
-build, and release cycle. There is no root git repo, no root build, and no
+`develop/` is a **development workspace, not a monorepo**. Passport work
+happens in three **independent git repositories** cloned side by side, each with
+its own history, build, and release cycle. The root has its own small git repo
+that tracks only shared agent/editor config; there is no root build and no
 shared dependency manifest — run git/build/test commands from inside the
 relevant subdirectory.
 
@@ -19,6 +20,23 @@ relevant subdirectory.
 Both UIs talk to the `atomic` daemon over OAuth 2.0 / REST. When changing an API
 contract in `atomic`, expect coordinated changes in the two React apps (both
 consume the daemon's `swagger.json`).
+
+### Other directories — only when named
+
+Don't read, search, or change anything else here unless the developer names it.
+Exclude these from workspace-wide searches:
+
+`atomic-cli`, `passport-actions`, `ankler-actions`, `passport-wp` (symlink to
+`../../a8cteam51/passport-wp`), `passport-media`, `passport-marfeel-wp`,
+`atomic-lambda-queue`, `backoffice`, `template_agent`, `homebrew-tap`,
+`load_testing`, `tools`, `docs`, `plans`, and `atomic-import-plan-password` (a
+git worktree of `atomic`; don't move or delete it).
+
+When one is named, read its own `AGENTS.md`, `CLAUDE.md`, or `README.md` first.
+Two cautions: pushing `template_agent` to `main` deploys templates, and
+`ankler-actions` content must not go into the public `passport-actions` repo.
+
+`atomic/docs/` (below) is part of `atomic` and is always in scope.
 
 ## Subsystem context — read `atomic/docs/` first
 
@@ -41,6 +59,7 @@ describes.
 | Events | `atomic/docs/EVENTS.md` |
 | REST API conventions | `atomic/docs/API.md` |
 | User import | `atomic/docs/USER_IMPORT.md` |
+| Engagement analytics | `atomic/docs/ANALYTICS.md` |
 | Runtime metrics | `atomic/docs/STATS.md` |
 
 **Workflows (and their secrets) are the current focus of this project.**
